@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<a href="/submit">Submit Institution Data</a>
+
+<h3>All Institutions</h3>
+<table border="1">
+<tr>
+<th>Name</th>
+<th>Probability (%)</th>
+<th>Status</th>
+</tr>
+
+{% for i in institutions %}
+<tr>
+<td>{{ i.name }}</td>
+<td>{{ (i.approval_probability*100)|round(2) }}</td>
+<td>{{ i.status }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Approval Graph</h3>
+
+{% if graph %}
+    <img src="{{ graph }}" width="600">
+{% endif %}
+
+{% endblock %}

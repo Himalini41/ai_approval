@@ -1,0 +1,7 @@
+flask
+flask_sqlalchemy
+tensorflow
+numpy
+pandas
+scikit-learn
+matplotlib
