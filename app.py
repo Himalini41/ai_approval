@@ -64,23 +64,19 @@ def login():
 
     return render_template('login.html')
 
-
-# ================= DASHBOARD =================
 @app.route('/dashboard')
 def dashboard():
     if 'user' not in session:
         return redirect(url_for('login'))
 
     institutions = Institution.query.all()
-    graph = session.get('graph')
 
     return render_template(
         'dashboard.html',
         institutions=institutions,
-        graph=graph
+        bar_graph=session.get('bar_graph'),
+        pie_graph=session.get('pie_graph')
     )
-# ================= SUBMIT =================
-
 @app.route('/submit', methods=['GET', 'POST'])
 def submit():
     if 'user' not in session:
@@ -181,22 +177,50 @@ def submit():
             for i in institutions
         ]
 
+        # ================= GRAPH GENERATION =================
+
+        institutions = Institution.query.all()
+
+        names = [i.name for i in institutions]
+        faculty_scores = [i.faculty_score for i in institutions]
+        performance_scores = [i.performance_score for i in institutions]
+
+        # -------- BAR CHART --------
         plt.figure()
-        plt.plot(names, scores)
-        plt.xticks(rotation=45)
+        x = range(len(names))
+
+        plt.bar(x, faculty_scores)
+        plt.bar(x, performance_scores, bottom=faculty_scores)
+
+        plt.xticks(x, names, rotation=45)
+        plt.title("Faculty vs Performance Scores")
         plt.tight_layout()
 
-        # ✅ UNIQUE FILE NAME (NO CACHE ISSUE)
-        filename = f"static/graph_{int(time.time())}.png"
-
-        if not os.path.exists("static"):
-            os.makedirs("static")
-
-        plt.savefig(filename)
+        bar_file = f"static/bar_{int(time.time())}.png"
+        plt.savefig(bar_file)
         plt.close()
 
-        # ✅ STORE GRAPH PATH IN SESSION
-        session['graph'] = filename
+        # -------- PIE CHART --------
+        latest = institutions[-1]
+
+        labels = ['Faculty', 'Institution', 'Performance']
+        sizes = [
+            latest.faculty_score,
+            latest.infrastructure_score,
+            latest.performance_score
+        ]
+
+        plt.figure()
+        plt.pie(sizes, labels=labels, autopct='%1.1f%%')
+        plt.title("Score Distribution")
+
+        pie_file = f"static/pie_{int(time.time())}.png"
+        plt.savefig(pie_file)
+        plt.close()
+
+        # SAVE PATH
+        session['bar_graph'] = bar_file
+        session['pie_graph'] = pie_file
         flash(f"✅ Done: {status}")
         return redirect(url_for('dashboard'))
 
@@ -215,7 +239,9 @@ def generate_pdf(id):
         faculty=inst.faculty_score,
         infra=inst.infrastructure_score,
         performance=inst.performance_score,
-        status=inst.status
+        status=inst.status,
+        bar_graph=session.get('bar_graph'),
+        pie_graph=session.get('pie_graph')
     )
 
     pdf = pdfkit.from_string(rendered, False)
@@ -224,8 +250,6 @@ def generate_pdf(id):
         'Content-Type': 'application/pdf',
         'Content-Disposition': f'{inst.name}_Report.pdf'
     }
-
-
 # ================= LOGOUT =================
 @app.route('/logout')
 def logout():
