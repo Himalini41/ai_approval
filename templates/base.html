@@ -2,10 +2,128 @@
 <html>
 <head>
     <title>AI Approval System</title>
+
+    <style>
+    :root {
+        --primary: #819171;
+        --bg: #DFE6DA;
+        --white: #ffffff;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial;
+        background: var(--bg);
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+        width: 220px;
+        height: 100vh;
+        background: var(--primary);
+        color: white;
+        position: fixed;
+        padding: 20px;
+    }
+
+    .sidebar h2 {
+        text-align: center;
+    }
+
+    .sidebar ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .sidebar li {
+        margin: 15px 0;
+    }
+
+    .sidebar a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .sidebar a:hover {
+        text-decoration: underline;
+    }
+
+    /* MAIN CONTENT */
+    .main {
+        margin-left: 240px;
+        padding: 20px;
+    }
+
+    /* HEADER */
+    .header {
+        font-size: 24px;
+        color: var(--primary);
+    }
+
+    /* CARD */
+    .card {
+        background: var(--white);
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+
+    /* TABLE */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+
+    th, td {
+        padding: 10px;
+        border-bottom: 1px solid #ccc;
+        text-align: center;
+    }
+
+    th {
+        background: var(--primary);
+        color: white;
+    }
+
+    /* BUTTON */
+    button {
+        padding: 10px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 6px;
+    }
+
+    button:hover {
+        background: #6f7f60;
+    }
+
+    </style>
 </head>
+
 <body>
-    <h1>AI Driven Performance Analysis</h1>
-    <hr>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>UGC Panel</h2>
+
+    <ul>
+        <li><a href="/dashboard">🏠 Dashboard</a></li>
+        <li><a href="/dashboard">📊 All Institutions</a></li>
+        <li><a href="/submit">📤 Submit Data</a></li>
+        <li><a href="/dashboard#graphs">📈 Graphs</a></li>
+        <li><a href="/report">📄 Reports</a></li>
+    </ul>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+    <div class="header">AI Driven UGC Approval System</div>
+
     {% block content %}{% endblock %}
+</div>
+
 </body>
 </html>

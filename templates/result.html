@@ -1,10 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
+
+<div class="card">
 <h2>AI Prediction Result</h2>
 
-<p>Status: {{ status }}</p>
-<p>Approval Probability: {{ score }}%</p>
+<p><b>Status:</b> {{ status }}</p>
+<p><b>Approval Probability:</b> {{ score }}%</p>
 
-<a href="/dashboard">Back to Dashboard</a>
+<br>
+<a href="/dashboard">⬅ Back to Dashboard</a>
+</div>
 
 {% endblock %}

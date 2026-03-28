@@ -1,38 +1,35 @@
 {% extends "base.html" %}
 {% block content %}
 
-<div class="container">
-    <div class="card">
-        <h2 style="text-align:center;">Submit Institution Data</h2>
+<div class="card">
+<h2 style="text-align:center;">Submit Institution Data</h2>
 
-        <!-- Flash Message -->
-        {% with messages = get_flashed_messages() %}
-          {% if messages %}
-            <div style="color:red; text-align:center; font-weight:bold;">
-              {% for msg in messages %}
-                <p>{{ msg }}</p>
-              {% endfor %}
-            </div>
-          {% endif %}
-        {% endwith %}
-
-        <form method="POST" enctype="multipart/form-data">
-
-          <input type="text" name="name" required>
-
-          <h3>Institution Details</h3>
-          <input type="file" name="inst_file" accept=".xlsx" required>
-
-          <h3>Faculty Details</h3>
-          <input type="file" name="faculty_file" accept=".xlsx" required>
-
-          <h3>Academic Performance</h3>
-          <input type="file" name="performance_file" accept=".xlsx" required>
-
-          <button type="submit">Analyze</button>
-
-        </form>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div style="color:red; text-align:center;">
+      {% for msg in messages %}
+        <p>{{ msg }}</p>
+      {% endfor %}
     </div>
+  {% endif %}
+{% endwith %}
+
+<form method="POST" enctype="multipart/form-data">
+
+  <input type="text" name="name" placeholder="Institution Name" required><br><br>
+
+  <h3>Institution Details</h3>
+  <input type="file" name="inst_file" required><br><br>
+
+  <h3>Faculty Details</h3>
+  <input type="file" name="faculty_file" required><br><br>
+
+  <h3>Performance</h3>
+  <input type="file" name="performance_file" required><br><br>
+
+  <button type="submit">Analyze</button>
+
+</form>
 </div>
 
 {% endblock %}

@@ -1,22 +1,48 @@
-<h1>UGC Verification Report</h1>
+{% extends "base.html" %}
+{% block content %}
 
-<h2>1. Institution Details</h2>
-<p>Name: {{ name }}</p>
-<p>Type: {{ type }}</p>
+<div class="card">
+    <h2>📊 UGC Report Summary</h2>
 
-<img src="{{ url_for('static', filename='images/college.jpg') }}" width="200">
+    <p>Total: {{ approved|length + rejected|length }}</p>
+    <p style="color:green;">Approved: {{ approved|length }}</p>
+    <p style="color:red;">Rejected: {{ rejected|length }}</p>
+</div>
 
-<h2>2. Faculty Details</h2>
-<p>Faculty Count: {{ faculty }}</p>
+<div class="card">
+    <h3 style="color:green;">✅ Approved Institutions</h3>
 
-<img src="{{ url_for('static', filename='images/faculty.jpg') }}" width="200">
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Probability (%)</th>
+        </tr>
 
-<h2>3. Infrastructure</h2>
-<p>Infra Score: {{ infra }}</p>
+        {% for i in approved %}
+        <tr>
+            <td>{{ i.name }}</td>
+            <td>{{ (i.approval_probability*100)|round(2) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
 
-<img src="{{ url_for('static', filename='images/lab.jpg') }}" width="200">
+<div class="card">
+    <h3 style="color:red;">❌ Rejected Institutions</h3>
 
-<h2>4. Performance</h2>
-<p>Performance Score: {{ performance }}</p>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Probability (%)</th>
+        </tr>
 
-<img src="{{ url_for('static', filename='images/students.jpg') }}" width="200">
+        {% for i in rejected %}
+        <tr>
+            <td>{{ i.name }}</td>
+            <td>{{ (i.approval_probability*100)|round(2) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

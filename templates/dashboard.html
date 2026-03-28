@@ -1,46 +1,54 @@
 {% extends "base.html" %}
 {% block content %}
 
-<h2>Dashboard</h2>
+<!-- DASHBOARD SUMMARY -->
+<div class="card">
+    <h2>Dashboard Overview</h2>
+    <p>Total Institutions: {{ institutions|length }}</p>
+</div>
 
-<a href="/submit">Submit Institution Data</a>
+<!-- ALL INSTITUTIONS -->
+<div class="card">
+    <h3>All Institutions</h3>
 
-<h3>All Institutions</h3>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Faculty</th>
+            <th>Infrastructure</th>
+            <th>Performance</th>
+            <th>Probability (%)</th>
+            <th>Status</th>
+        </tr>
 
-<table border="1">
-<tr>
-<th>Name</th>
-<th>Faculty</th>
-<th>Institution</th>
-<th>Performance</th>
-<th>Probability (%)</th>
-<th>Status</th>
-</tr>
+        {% for i in institutions %}
+        <tr>
+            <td>{{ i.name }}</td>
+            <td>{{ i.faculty_score }}</td>
+            <td>{{ i.infrastructure_score }}</td>
+            <td>{{ i.performance_score }}</td>
+            <td>
+                {{ (i.approval_probability*100)|round(2) if i.approval_probability else 0 }}
+            </td>
+            <td>{{ i.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
 
-{% for i in institutions %}
-<tr>
-<td>{{ i.name }}</td>
-<td>{{ i.faculty_score }}</td>
-<td>{{ i.infrastructure_score }}</td>
-<td>{{ i.performance_score }}</td>
-<td>
-    {{ (i.approval_probability*100)|round(2) if i.approval_probability else 0 }}
-</td>
-<td>{{ i.status }}</td>
-</tr>
-{% endfor %}
-</table>
+<!-- GRAPHS -->
+<div class="card" id="graphs">
+    <h3>Graphs</h3>
 
-<h3>Graphs</h3>
+    {% if bar_graph %}
+        <h4>📊 Bar Chart</h4>
+        <img src="{{ bar_graph }}" width="600">
+    {% endif %}
 
-{% if bar_graph %}
-    <h4>📊 Bar Chart (Faculty vs Performance)</h4>
-    <img src="{{ bar_graph }}" width="600">
-{% endif %}
-
-{% if pie_graph %}
-    <h4>🥧 Pie Chart (Score Distribution)</h4>
-    <img src="{{ pie_graph }}" width="600">
-{% endif %}
+    {% if pie_graph %}
+        <h4>🥧 Pie Chart</h4>
+        <img src="{{ pie_graph }}" width="600">
+    {% endif %}
+</div>
 
 {% endblock %}

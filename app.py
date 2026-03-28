@@ -77,6 +77,25 @@ def dashboard():
         bar_graph=session.get('bar_graph'),
         pie_graph=session.get('pie_graph')
     )
+
+# ================= REPORT =================
+@app.route('/report')
+def report():
+    if 'user' not in session:
+        return redirect(url_for('login'))
+
+    institutions = Institution.query.all()
+
+    # Separate approved & rejected
+    approved = [i for i in institutions if i.status == "Approved"]
+    rejected = [i for i in institutions if i.status == "Rejected"]
+
+    return render_template(
+        'report.html',
+        approved=approved,
+        rejected=rejected
+    )
+
 @app.route('/submit', methods=['GET', 'POST'])
 def submit():
     if 'user' not in session:
